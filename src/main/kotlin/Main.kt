@@ -1,8 +1,6 @@
 import net.starlark.java.eval.*
 import net.starlark.java.syntax.*
 
-// 1. Define your event data class
-data class Event(val name: String, val data: Map<String, Any>)
 
 // 2. Convert Event to Starlark-compatible dict
 fun Event.toStarlarkDict(): Dict<String, Any> {
@@ -57,7 +55,8 @@ fun main() {
     // Create an event
     val event = Event(
         name = "user.login",
-        data = mapOf("user_id" to StarlarkInt.of(123), "ip" to "192.168.1.1")
+        data = mapOf("user_id" to StarlarkInt.of(123), //Starlark do not support int, we need to use Starlark types
+            "ip" to "192.168.1.1")
     )
 
     // Define a Starlark script
